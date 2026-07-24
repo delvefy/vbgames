@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Victor Black — Games">
+  <title>Victor Black Games</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPCEtLSBCYWNrZ3JvdW5kIC0tPgogIDxyZWN0IHdpZHRoPSIzMiIgaGVpZ2h0PSIzMiIgcng9IjUiIGZpbGw9IiMwYjBhMGEiLz4KCiAgPCEtLSBHYW1lcGFkIGJvZHkgLS0+CiAgPHJlY3QgeD0iMyIgeT0iOS41IiB3aWR0aD0iMjYiIGhlaWdodD0iMTQiIHJ4PSI3IiBmaWxsPSIjMTYxNTE1IiBzdHJva2U9IiMyZGQ0YmYiIHN0cm9rZS13aWR0aD0iMC44Ii8+CgogIDwhLS0gRC1wYWQg4oCUIHRlYWwgLS0+CiAgPGxpbmUgeDE9IjkiIHkxPSIxMy41IiB4Mj0iOSIgeTI9IjE5LjUiIHN0cm9rZT0iIzJkZDRiZiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8bGluZSB4MT0iNiIgeTE9IjE2LjUiIHgyPSIxMiIgeTI9IjE2LjUiIHN0cm9rZT0iIzJkZDRiZiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KCiAgPCEtLSBCdXR0b25zIOKAlCB2aW9sZXQgKyB0ZWFsIC0tPgogIDxjaXJjbGUgY3g9IjIyIiBjeT0iMTQiIHI9IjEuNyIgZmlsbD0iI2E3OGJmYSIvPgogIDxjaXJjbGUgY3g9IjI1LjUiIGN5PSIxNy41IiByPSIxLjciIGZpbGw9IiMyZGQ0YmYiLz4KICA8Y2lyY2xlIGN4PSIxOC41IiBjeT0iMTcuNSIgcj0iMS43IiBmaWxsPSIjYTc4YmZhIiBvcGFjaXR5PSIwLjU1Ii8+Cjwvc3ZnPgo=">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* ── Reset ──────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    img { max-width: 100%; height: auto; display: block; }
+    a { text-decoration: none; }
+
+    /* ── Tokens ─────────────────────────────────── */
+    :root {
+      --bg:        #0b0a0a;
+      --surface:   #111010;
+      --surface-2: #161515;
+      --surface-3: #1d1c1c;
+
+      --teal:      #2dd4bf;
+      --teal-dim:  rgba(45, 212, 191, 0.12);
+
+      --violet:    #a78bfa;
+
+      --text:      #f0eeee;
+      --text-body: #b8b4b4;
+      --text-muted:#5a5656;
+
+      --border:    #242222;
+      --border-hi: rgba(45, 212, 191, 0.2);
+
+      --radius:    3px;
+    }
+
+    /* ── Base ───────────────────────────────────── */
+    html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 3.25rem; }
+
+    /* ── Nav ────────────────────────────────────── */
+    #site-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: block;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 0 1.25rem;
+      background: rgba(11, 10, 10, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    #site-nav::-webkit-scrollbar { display: none; }
+
+    .nav-inner {
+      display: flex;
+      gap: 0.1rem;
+      max-width: 640px;
+      width: max-content;
+      margin: 0 auto;
+    }
+
+    .nav-btn {
+      font-family: 'Cinzel', serif;
+      font-size: 0.58rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      padding: 0.8rem 0.85rem;
+      border: none;
+      background: none;
+      cursor: pointer;
+      border-radius: 0;
+      transition: color 150ms;
+      border-bottom: 1px solid transparent;
+      margin-bottom: -1px;
+      white-space: nowrap;
+    }
+
+    .nav-btn:hover {
+      color: var(--text);
+    }
+
+    .nav-btn.active {
+      color: var(--teal);
+      border-bottom-color: var(--teal);
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text-body);
+      font-family: 'Crimson Text', Georgia, serif;
+      font-size: 1.1rem;
+      line-height: 1.75;
+      min-height: 100dvh;
+    }
+
+    /* ── Grain overlay ──────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='280' height='280' filter='url(%23g)'/%3E%3C/svg%3E");
+      background-size: 280px 280px;
+    }
+
+    /* ── Vignette ───────────────────────────────── */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      pointer-events: none;
+      background: radial-gradient(ellipse at 50% 40%, transparent 45%, rgba(0,0,0,0.45) 100%);
+    }
+
+    /* ── Content area ───────────────────────────── */
+    #content {
+      position: relative;
+      z-index: 1;
+      padding: 5.75rem 1.25rem 2rem;
+      max-width: 640px;
+      margin: 0 auto;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    /* ── Page sections ──────────────────────────── */
+    .page-section {
+      display: flex;
+      flex-direction: column;
+      padding: 2.5rem 0;
+      border-bottom: 1px solid var(--border);
+      animation: fadeIn 400ms ease both;
+    }
+
+    #section-contact {
+      padding-top: 1.25rem;
+      padding-bottom: 1.25rem;
+    }
+
+    /* The Games heading's own bright top border serves as the divider here,
+       so drop the author section's dim divider and tighten the gap */
+    #section-author { border-bottom: none; }
+    #section-works  { padding-top: 0.75rem; }
+
+    .page-section:first-child { padding-top: 0; }
+    .page-section:last-child  { border-bottom: none; }
+
+    .page-section:nth-child(2) { animation-delay: 80ms; }
+    .page-section:nth-child(3) { animation-delay: 160ms; }
+    .page-section:nth-child(4) { animation-delay: 240ms; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Author card ────────────────────────────── */
+    .author-card {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.65rem;
+    }
+
+    .author-top {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .author-img-wrap { flex-shrink: 0; }
+
+    .author-img {
+      width: 5.5rem;
+      height: 5.5rem;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.08);
+      background: #2a2828;
+    }
+
+    .author-header { min-width: 0; }
+
+    .author-text { width: 100%; }
+
+    .author-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .author-name {
+      font-family: 'Crimson Text', Georgia, serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: 0.01em;
+      text-transform: none;
+      line-height: 1.15;
+      margin-bottom: 0.65rem;
+    }
+
+    .author-text {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: var(--text-body);
+    }
+
+    /* ── Contact cards ──────────────────────────── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    .contact-card {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 1rem 1.1rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: border-color 200ms, background 200ms, transform 200ms;
+    }
+
+    .contact-card:hover { transform: translateY(-1px); }
+
+    .contact-icon {
+      flex-shrink: 0;
+      width: 2.5rem;
+      height: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius);
+    }
+
+    .contact-icon svg {
+      width: 1.4rem;
+      height: 1.4rem;
+      fill: currentColor;
+    }
+
+    .contact-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      min-width: 0;
+    }
+
+    .contact-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .contact-value {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      overflow-wrap: anywhere;
+    }
+
+    .contact-card.email .contact-icon { color: var(--teal); background: var(--teal-dim); }
+    .contact-card.email:hover {
+      border-color: rgba(45, 212, 191, 0.4);
+      background: rgba(45, 212, 191, 0.05);
+    }
+
+    .contact-card.discord .contact-icon { color: #5865f2; background: rgba(88, 101, 242, 0.12); }
+    .contact-card.discord:hover {
+      border-color: rgba(88, 101, 242, 0.4);
+      background: rgba(88, 101, 242, 0.08);
+    }
+
+    /* ── Work item ──────────────────────────────── */
+    .work-item {
+      display: grid;
+      grid-template-columns: 7rem 1fr;
+      column-gap: 1.25rem;
+      row-gap: 0.65rem;
+      padding: 1.75rem 0;
+      border-bottom: 1px solid var(--border);
+      align-items: start;
+    }
+
+    .work-item:first-child { padding-top: 0; }
+    .work-item:last-child  { border-bottom: none; padding-bottom: 0; }
+
+    .work-cover {
+      grid-column: 1;
+      grid-row: 1;
+      width: 7rem;
+    }
+
+    .work-cover img {
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+      display: block;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+    }
+
+    .work-header { grid-column: 2; grid-row: 1; align-self: center; min-width: 0; }
+
+    .work-text { grid-column: 1 / -1; }
+
+    .read-btn { grid-column: 1 / -1; justify-self: start; }
+
+    /* ── Work category ──────────────────────────── */
+    .work-category {
+      font-family: 'Cinzel', serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text);
+      text-align: center;
+      padding: 1.15rem 0;
+      border-top: 1px solid var(--border-hi);
+      border-bottom: 1px solid var(--border-hi);
+    }
+
+    .work-category:not(:first-child) {
+      margin-top: 1.5rem;
+    }
+
+    /* Avoid double line where a work-item border meets the category border */
+    .work-item:has(+ .work-category) {
+      border-bottom: none;
+    }
+
+    .work-category + .work-item {
+      padding-top: 1.75rem;
+    }
+
+    .work-title {
+      font-family: 'Crimson Text', Georgia, serif;
+      font-size: 2.1rem;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: 0.01em;
+      text-transform: none;
+      line-height: 1.1;
+      margin-bottom: 0.65rem;
+    }
+
+    .work-text {
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--text-body);
+    }
+
+    /* ── Play button ────────────────────────────── */
+    .read-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      padding: 0.5rem 1.1rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      transition: background 150ms, border-color 150ms;
+    }
+
+    .read-btn:hover {
+      background: var(--surface-3);
+      border-color: rgba(255,255,255,0.15);
+    }
+
+    .read-btn-icon {
+      width: 0.9rem;
+      height: 0.9rem;
+      flex-shrink: 0;
+      fill: var(--teal);
+    }
+
+    /* ── Newsletter ─────────────────────────────── */
+    .newsletter-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .newsletter-desc {
+      font-size: 1.05rem;
+      color: var(--text-body);
+      margin-bottom: 1.25rem;
+    }
+
+    /* Kit embed overrides */
+    #newsletter-embed .formkit-form { background: transparent !important; border: none !important; padding: 0 !important; }
+    #newsletter-embed .formkit-field input { background: var(--surface-2) !important; border: 1px solid var(--border) !important; border-radius: var(--radius) !important; color: var(--text) !important; font-family: 'Crimson Text', Georgia, serif !important; font-size: 1rem !important; }
+    #newsletter-embed .formkit-field input::placeholder { color: var(--text-muted) !important; }
+    #newsletter-embed .formkit-submit, #newsletter-embed [data-element="submit"] button { background: var(--teal-dim) !important; border: 1px solid rgba(45,212,191,0.3) !important; color: var(--teal) !important; font-family: 'Cinzel', serif !important; font-size: 0.62rem !important; letter-spacing: 0.16em !important; text-transform: uppercase !important; border-radius: var(--radius) !important; }
+    #newsletter-embed .formkit-powered-by-convertkit-container { display: none !important; }
+
+    /* ── Focus ──────────────────────────────────── */
+    :focus-visible {
+      outline: 1px solid var(--teal);
+      outline-offset: 3px;
+      border-radius: var(--radius);
+    }
+
+    /* ── Mobile: fit the whole nav on screen ────── */
+    @media (max-width: 599px) {
+      #site-nav {
+        padding: 0;
+        overflow-x: hidden;
+      }
+      .nav-inner {
+        width: 100%;
+        max-width: 100%;
+        gap: 0;
+      }
+      .nav-btn {
+        flex: 1 1 0;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 0.6rem 0.2rem;
+        font-size: clamp(0.5rem, 2.5vw, 0.58rem);
+        letter-spacing: 0.04em;
+        line-height: 1.25;
+        white-space: normal;
+        overflow-wrap: break-word;
+      }
+    }
+
+    /* ── Desktop ────────────────────────────────── */
+    @media (min-width: 600px) {
+      #content { padding-top: 6.75rem; }
+
+      .author-img { width: 6.5rem; height: 6.5rem; }
+
+/* Works: cover spans all rows, content stacks in col 2 */
+      .work-item   { grid-template-columns: 9rem 1fr; column-gap: 1.5rem; }
+      .work-cover  { grid-row: 1 / 4; align-self: start; width: 9rem; }
+      .work-header { grid-column: 2; grid-row: 1; }
+      .work-text   { grid-column: 2; grid-row: 2; }
+      .read-btn    { grid-column: 2; grid-row: 3; justify-self: start; }
+
+      .work-title  { font-size: 2.4rem; }
+      .author-name { font-size: 2.4rem; }
+
+      .contact-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav id="site-nav" aria-label="Page navigation">
+    <div class="nav-inner">
+      <button class="nav-btn" data-nav="developer" onclick="navScrollTo('developer')">Developer</button>
+      <button class="nav-btn" data-nav="games"     onclick="navScrollTo('games')">Games</button>
+      <button class="nav-btn" data-nav="contact"   onclick="navScrollTo('contact')">Contact &amp; Support</button>
+    </div>
+  </nav>
+
+  <div id="app">
+    <main id="content" role="main">
+
+      <section class="page-section" id="section-author">
+        <div class="author-card">
+          <div class="author-top">
+            <div class="author-img-wrap">
+              <img class="author-img" src="img/avatarvictor.jpg" alt="Victor Black" onerror="this.closest('.author-img-wrap')?.remove()">
+            </div>
+            <div class="author-header">
+              <p class="author-label">Game Developer</p>
+              <h1 class="author-name">Victor Black</h1>
+            </div>
+          </div>
+          <p class="author-text">Victor Black builds cozy little games about gathering, crafting, and the quiet satisfaction of watching numbers grow — playable right in your browser.</p>
+        </div>
+      </section>
+
+      <section class="page-section" id="section-works">
+        <h3 class="work-category" id="category-games">Games</h3>
+        <div class="work-item">
+          <div class="work-cover">
+            <img src="img/fromwood.png" alt="From Wood" onerror="this.closest('.work-cover')?.remove()">
+          </div>
+          <div class="work-header">
+            <h2 class="work-title">From Wood</h2>
+          </div>
+          <p class="work-text">Civilization starts with a single log. Gather humble resources, craft them into ever finer goods, climb a sprawling tech tree, and hire workers to keep the wheels turning while you're away. An incremental crafting game that plays in your browser and installs on your phone.</p>
+          <a class="read-btn" href="https://delvefy.github.io/from-wood/" target="_blank" rel="noopener noreferrer">
+            <svg class="read-btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Play
+          </a>
+        </div>
+      </section>
+
+      <section class="page-section" id="section-newsletter">
+        <p class="newsletter-label">Newsletter</p>
+        <p class="newsletter-desc">Stay updated on new games, big updates, and behind-the-scenes development news.</p>
+        <div id="newsletter-embed">
+          <script async data-uid="1c1bdadb38" src="https://victor-black.kit.com/1c1bdadb38/index.js"></script>
+        </div>
+      </section>
+
+      <section class="page-section" id="section-contact">
+        <p class="newsletter-label">Get in touch</p>
+        <div class="contact-grid">
+          <a class="contact-card email" href="mailto:contact@victorblackauthor.com">
+            <span class="contact-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            </span>
+            <span class="contact-text">
+              <span class="contact-label">Email</span>
+              <span class="contact-value">contact@victorblackauthor.com</span>
+            </span>
+          </a>
+          <a class="contact-card discord" href="https://discord.gg/hw5epTp2w" target="_blank" rel="noopener noreferrer">
+            <span class="contact-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.369a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.369a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.009c.12.099.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.891.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.331c-1.182 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+            </span>
+            <span class="contact-text">
+              <span class="contact-label">Discord</span>
+              <span class="contact-value">Join the community</span>
+            </span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    /* ── Nav ────────────────────────────────────── */
+    const NAV_MAP = {
+      developer: ['section-author'],
+      games:     ['category-games'],
+      contact:   ['section-newsletter', 'section-contact'],
+    };
+
+    function navScrollTo(key) {
+      const ids = NAV_MAP[key] || [];
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el) { el.scrollIntoView({ behavior: 'smooth' }); return; }
+      }
+    }
+
+    // Highlight active nav button based on scroll position
+    function updateActive() {
+      const btns = document.querySelectorAll('.nav-btn');
+      const mid = window.innerHeight / 3;
+      let active = null;
+      for (const [key, ids] of Object.entries(NAV_MAP)) {
+        for (const id of ids) {
+          const el = document.getElementById(id);
+          if (el && el.getBoundingClientRect().top <= mid) active = key;
+        }
+      }
+      btns.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.nav === active);
+      });
+    }
+
+    window.addEventListener('scroll', updateActive, { passive: true });
+  </script>
+</body>
+</html>
