@@ -402,7 +402,7 @@
       fill: var(--teal);
     }
 
-    /* ── Newsletter ─────────────────────────────── */
+    /* ── Section label ──────────────────────────── */
     .newsletter-label {
       font-family: 'Cinzel', serif;
       font-size: 0.65rem;
@@ -411,19 +411,6 @@
       color: var(--text-muted);
       margin-bottom: 0.75rem;
     }
-
-    .newsletter-desc {
-      font-size: 1.05rem;
-      color: var(--text-body);
-      margin-bottom: 1.25rem;
-    }
-
-    /* Kit embed overrides */
-    #newsletter-embed .formkit-form { background: transparent !important; border: none !important; padding: 0 !important; }
-    #newsletter-embed .formkit-field input { background: var(--surface-2) !important; border: 1px solid var(--border) !important; border-radius: var(--radius) !important; color: var(--text) !important; font-family: 'Crimson Text', Georgia, serif !important; font-size: 1rem !important; }
-    #newsletter-embed .formkit-field input::placeholder { color: var(--text-muted) !important; }
-    #newsletter-embed .formkit-submit, #newsletter-embed [data-element="submit"] button { background: var(--teal-dim) !important; border: 1px solid rgba(45,212,191,0.3) !important; color: var(--teal) !important; font-family: 'Cinzel', serif !important; font-size: 0.62rem !important; letter-spacing: 0.16em !important; text-transform: uppercase !important; border-radius: var(--radius) !important; }
-    #newsletter-embed .formkit-powered-by-convertkit-container { display: none !important; }
 
     /* ── Focus ──────────────────────────────────── */
     :focus-visible {
@@ -522,14 +509,6 @@
         </div>
       </section>
 
-      <section class="page-section" id="section-newsletter">
-        <p class="newsletter-label">Newsletter</p>
-        <p class="newsletter-desc">Stay updated on new games, big updates, and behind-the-scenes development news.</p>
-        <div id="newsletter-embed">
-          <script async data-uid="1c1bdadb38" src="https://victor-black.kit.com/1c1bdadb38/index.js"></script>
-        </div>
-      </section>
-
       <section class="page-section" id="section-contact">
         <p class="newsletter-label">Get in touch</p>
         <div class="contact-grid">
@@ -562,7 +541,7 @@
     const NAV_MAP = {
       developer: ['section-author'],
       games:     ['category-games'],
-      contact:   ['section-newsletter', 'section-contact'],
+      contact:   ['section-contact'],
     };
 
     function navScrollTo(key) {
